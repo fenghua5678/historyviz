@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 84 13% 98%;
+    --foreground: 0 0% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 17%;
+    --primary: 117 22% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 84 20% 95%;
+    --secondary-foreground: 117 30% 25%;
+    --muted: 40 12% 96%;
+    --muted-foreground: 28 4% 53%;
+    --accent: 117 40% 93%;
+    --accent-foreground: 117 30% 25%;
+    --destructive: 10 50% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38 19% 87%;
+    --input: 38 19% 87%;
+    --ring: 117 22% 45%;
+    --radius: 0.625rem;
+    --sidebar-background: 84 13% 97%;
+    --sidebar-foreground: 0 0% 17%;
+    --sidebar-primary: 117 22% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 117 40% 93%;
+    --sidebar-accent-foreground: 117 30% 25%;
+    --sidebar-border: 38 19% 87%;
+    --sidebar-ring: 117 22% 45%;
+  }
+
+  .dark {
+    --background: 120 6% 10%;
+    --foreground: 84 10% 90%;
+    --card: 120 6% 13%;
+    --card-foreground: 84 10% 90%;
+    --popover: 120 6% 13%;
+    --popover-foreground: 84 10% 90%;
+    --primary: 117 30% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 120 8% 20%;
+    --secondary-foreground: 84 10% 90%;
+    --muted: 120 8% 20%;
+    --muted-foreground: 28 6% 60%;
+    --accent: 117 20% 25%;
+    --accent-foreground: 84 10% 90%;
+    --destructive: 10 50% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 120 8% 25%;
+    --input: 120 8% 25%;
+    --ring: 117 30% 50%;
+    --sidebar-background: 120 6% 10%;
+    --sidebar-foreground: 84 10% 90%;
+    --sidebar-primary: 117 30% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 117 20% 25%;
+    --sidebar-accent-foreground: 84 10% 90%;
+    --sidebar-border: 120 8% 25%;
+    --sidebar-ring: 117 30% 50%;
+  }
+
+  /* 暗色模式项目自定义颜色覆盖 */
+  .dark .bg-warm-paper { background-color: hsl(30 5% 12%); }
+  .dark .bg-bamboo-light { background-color: hsl(117 10% 15%); }
+  .dark .bg-bamboo-light\/30 { background-color: hsl(117 10% 15% / 0.3); }
+  .dark .bg-bamboo-light\/50 { background-color: hsl(117 10% 15% / 0.5); }
+  .dark .bg-bamboo-light\/60 { background-color: hsl(117 10% 15% / 0.6); }
+  .dark .text-ink { color: hsl(40 10% 88%); }
+  .dark .text-stone-gray { color: hsl(30 5% 65%); }
+  .dark .border-border { border-color: hsl(120 8% 25%); }
+  .dark .bg-white { background-color: hsl(120 6% 13%); }
+  .dark .bg-background { background-color: hsl(120 6% 10%); }
+  .dark .bg-muted { background-color: hsl(120 8% 18%); }
+  .dark .hover\:bg-bamboo-light\/50:hover { background-color: hsl(117 15% 18% / 0.5); }
+  .dark .hover\:bg-bamboo-light\/30:hover { background-color: hsl(117 10% 15% / 0.3); }
+  .dark .hover\:bg-bamboo-light\/10:hover { background-color: hsl(117 10% 15% / 0.1); }
+  .dark .hover\:text-ink:hover { color: hsl(40 10% 88%); }
+  .dark .hover\:bg-accent:hover { background-color: hsl(117 15% 20%); }
+  .dark .bg-amber-200 { background-color: hsl(48 50% 30%); }
+  .dark .bg-amber-100 { background-color: hsl(48 40% 20%); }
+  .dark .bg-amber-50 { background-color: hsl(48 20% 15%); }
+  .dark .text-amber-700 { color: hsl(48 50% 60%); }
+  .dark .text-amber-600 { color: hsl(48 30% 50%); }
+  .dark .bg-blue-50\/50 { background-color: hsl(220 20% 15% / 0.5); }
+  .dark .text-blue-600 { color: hsl(220 30% 55%); }
+  .dark .bg-red-50 { background-color: hsl(10 20% 15%); }
+  .dark .bg-red-100 { background-color: hsl(10 20% 18%); }
+  .dark .text-red-600 { color: hsl(10 30% 55%); }
+  .dark .bg-pink-50 { background-color: hsl(330 20% 15%); }
+  .dark .text-pink-600 { color: hsl(330 30% 55%); }
+  .dark .bg-gray-50 { background-color: hsl(0 0% 18%); }
+  .dark .text-gray-600 { color: hsl(0 0% 55%); }
+  .dark .shadow-sm { box-shadow: 0 1px 2px hsl(0 0% 0% / 0.3); }
+}
+
+/* 页面过渡动画 */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: page-in 0.3s ease-out; }
+
+/* 顶部进度条 */
+@keyframes loading-bar {
+  0% { width: 0; margin-left: 0; }
+  50% { width: 60%; margin-left: 0; }
+  100% { width: 100%; margin-left: 0; }
+}
+
+/* 竖排阅读 */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  width: 100%;
+  max-height: calc(100vh - 200px);
+  overflow-y: hidden;
+  overflow-x: auto;
+  font-family: 'Noto Serif SC', serif;
+  direction: rtl;
+}
+
+/* 思源宋体全局覆盖 */
+.font-serif { font-family: 'Noto Serif SC', 'SimSun', 'STSong', serif; }
+.font-brush { font-family: 'Ma Shan Zheng', 'STXingkai', 'KaiTi', cursive; }
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

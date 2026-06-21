@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int           @id @default(autoincrement())
+  username    String        @unique
+  email       String        @unique
+  password    String
+  role        String        @default("user")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+  annotations Annotation[]
+
+  @@map("users")
+}
+
+model Text {
+  id        Int      @id @default(autoincrement())
+  title     String
+  source    String?
+  content   String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  persons   PersonOnText[]
+  events    Event[]
+  relations Relation[]
+  annotations  Annotation[]
+  translation   Translation?
+
+  @@map("texts")
+}
+
+model Person {
+  id          String   @id
+  name        String
+  fullName    String?  @map("full_name")
+  title       String?
+  group       String
+  description String?
+  dynasty     String?
+  birthYear   String?  @map("birth_year")
+  deathYear   String?  @map("death_year")
+  office      String?
+  location    String?
+  origin      String?
+  texts       PersonOnText[]
+  relationsFrom Relation[] @relation("FromPerson")
+  relationsTo   Relation[] @relation("ToPerson")
+
+  @@map("persons")
+}
+
+model PersonOnText {
+  personId  String   @map("person_id")
+  textId    Int      @map("text_id")
+  person    Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
+  text      Text     @relation(fields: [textId], references: [id], onDelete: Cascade)
+
+  @@id([personId, textId])
+  @@map("person_on_text")
+}
+
+model Relation {
+  id          String   @id
+  fromId      String   @map("from_id")
+  toId        String   @map("to_id")
+  type        String
+  typeLabel   String   @map("type_label")
+  description String?
+  count       Int      @default(1)
+  textId      Int?     @map("text_id")
+  text        Text?    @relation(fields: [textId], references: [id], onDelete: Cascade)
+  fromPerson  Person   @relation("FromPerson", fields: [fromId], references: [id], onDelete: Cascade)
+  toPerson    Person   @relation("ToPerson", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@map("relations")
+}
+
+model Event {
+  id             String   @id
+  title          String
+  timeNote       String?  @map("time_note")
+  order          Int
+  description    String
+  category       String
+  location       String?
+  significance   String?
+  relatedPeople  String[] @default([]) @map("related_people")
+  textId         Int?     @map("text_id")
+  text           Text?    @relation(fields: [textId], references: [id], onDelete: Cascade)
+
+  @@map("events")
+}
+
+model Annotation {
+  id        Int      @id @default(autoincrement())
+  content   String
+  textRange Json?    @map("text_range")
+  textId    Int      @map("text_id")
+  userId    Int      @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  text      Text     @relation(fields: [textId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("annotations")
+}
+
+model Translation {
+  id        Int      @id @default(autoincrement())
+  textId    Int      @unique @map("text_id")
+  text      Text     @relation(fields: [textId], references: [id], onDelete: Cascade)
+  content   String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("translations")
+}
+
+model ForumCategory {
+  id    Int         @id @default(autoincrement())
+  name  String      @unique
+  icon  String      @default("💬")
+  desc  String?
+  posts ForumPost[]
+
+  @@map("forum_categories")
+}
+
+model ForumPost {
+  id         Int          @id @default(autoincrement())
+  title      String
+  content    String
+  author     String       @default("匿名")
+  likes      Int          @default(0)
+  categoryId Int          @map("category_id")
+  category   ForumCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt  DateTime     @default(now()) @map("created_at")
+  updatedAt  DateTime     @updatedAt @map("updated_at")
+  replies    ForumReply[]
+
+  @@map("forum_posts")
+}
+
+model ForumReply {
+  id        Int       @id @default(autoincrement())
+  content   String
+  author    String    @default("匿名")
+  postId    Int       @map("post_id")
+  post      ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("forum_replies")
+}
